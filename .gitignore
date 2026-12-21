@@ -1,0 +1,12 @@
+# Runtime logs
+logs/*.log
+logs/latest*.log
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local personal profile overrides & backups
+profiles/local.toml
+*.bak
+*.bak.*

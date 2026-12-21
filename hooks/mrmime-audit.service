@@ -1,0 +1,7 @@
+[Unit]
+Description=MrMIME Daily MIME & Desktop Drift Audit
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mrmime audit
+SuccessExitStatus=0 1

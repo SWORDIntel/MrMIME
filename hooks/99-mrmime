@@ -1,0 +1,3 @@
+// Installed by MrMIME to /etc/apt/apt.conf.d/99-mrmime
+// Automatically heals known desktop/MIME regressions after apt operations.
+DPkg::Post-Invoke { "if [ -x /usr/local/libexec/mrmime-apt-heal ]; then /usr/local/libexec/mrmime-apt-heal; fi"; };

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <!-- TypeScript & TSX: fixes *.mts -> VLC and broken text/x-tsx parent -->
+  <mime-type type="text/x-typescript">
+    <sub-class-of type="text/javascript"/>
+    <comment>TypeScript source code</comment>
+    <alias type="application/typescript"/>
+    <glob pattern="*.ts" weight="50"/>
+    <glob pattern="*.mts" weight="50"/>
+    <glob pattern="*.cts" weight="50"/>
+  </mime-type>
+  <mime-type type="text/x-tsx">
+    <sub-class-of type="text/x-typescript"/>
+    <comment>TSX source code</comment>
+    <glob pattern="*.tsx" weight="60"/>
+  </mime-type>
+  <mime-type type="text/x-jsx">
+    <sub-class-of type="text/javascript"/>
+    <comment>JSX source code</comment>
+    <glob pattern="*.jsx"/>
+  </mime-type>
+
+  <!-- Go module & text .mod files: fixes go.mod / *.mod -> VLC (audio/x-mod) -->
+  <mime-type type="text/x-go-mod">
+    <sub-class-of type="text/plain"/>
+    <comment>Go module file</comment>
+    <glob pattern="go.mod" weight="80" case-sensitive="true"/>
+    <glob pattern="go.sum" weight="80" case-sensitive="true"/>
+    <glob pattern="*.mod" weight="50"/>
+  </mime-type>
+
+  <!-- MDX & ActionScript: fixes Sega 32X ROM & Applix glob hijack -->
+  <mime-type type="text/x-mdx">
+    <sub-class-of type="text/markdown"/>
+    <comment>MDX document</comment>
+    <glob pattern="*.mdx" weight="50"/>
+  </mime-type>
+  <mime-type type="text/x-actionscript">
+    <sub-class-of type="text/plain"/>
+    <comment>ActionScript source code</comment>
+    <glob pattern="*.as" weight="50"/>
+  </mime-type>
+
+  <!-- SSH public keys: fixes *.pub -> LibreOffice Draw (ms-publisher) while keeping OLE2 .pub working -->
+  <mime-type type="text/x-ssh-public-key">
+    <sub-class-of type="text/plain"/>
+    <comment>SSH public key</comment>
+    <magic priority="60">
+      <match type="string" value="ssh-ed25519 " offset="0"/>
+      <match type="string" value="ssh-rsa " offset="0"/>
+      <match type="string" value="ecdsa-sha2-" offset="0"/>
+      <match type="string" value="sk-ssh-" offset="0"/>
+      <match type="string" value="sk-ecdsa-" offset="0"/>
+    </magic>
+    <glob pattern="*.pub" weight="50"/>
+  </mime-type>
+
+  <!-- PEM keys/certs/CSRs: fixes *.key -> Keynote, *.pem GIO split, PEM *.crt/*.cer/*.csr -> gcr-viewer while keeping DER working -->
+  <mime-type type="application/x-pem-file">
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.pem" weight="60"/>
+  </mime-type>
+  <mime-type type="application/x-pem-key">
+    <sub-class-of type="application/x-pem-file"/>
+    <magic priority="75">
+      <match type="string" value="-----BEGIN OPENSSH PRIVATE KEY-----" offset="0"/>
+      <match type="string" value="-----BEGIN PRIVATE KEY-----" offset="0"/>
+      <match type="string" value="-----BEGIN ENCRYPTED PRIVATE KEY-----" offset="0"/>
+      <match type="string" value="-----BEGIN PUBLIC KEY-----" offset="0"/>
+    </magic>
+    <glob pattern="*.key" weight="80"/>
+  </mime-type>
+  <mime-type type="application/pkix-cert+pem">
+    <sub-class-of type="application/x-pem-file"/>
+    <glob pattern="*.cer" weight="75"/>
+    <glob pattern="*.crt" weight="55"/>
+    <glob pattern="*.cert" weight="55"/>
+  </mime-type>
+  <mime-type type="application/pkcs10+pem">
+    <sub-class-of type="application/x-pem-file"/>
+    <glob pattern="*.csr" weight="50"/>
+  </mime-type>
+
+  <!-- Windows Minidump: fixes MDMP *.dmp -> Wireshark (PCAP) while keeping real PCAP .dmp working -->
+  <mime-type type="application/x-ms-minidump">
+    <comment>Windows Minidump crash dump</comment>
+    <magic priority="80">
+      <match type="string" value="MDMP" offset="0"/>
+    </magic>
+    <glob pattern="*.dmp" weight="50"/>
+  </mime-type>
+
+  <!-- PowerShell module/data extensions -->
+  <mime-type type="application/x-powershell">
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.psm1"/>
+    <glob pattern="*.psd1"/>
+  </mime-type>
+
+  <!-- Languages & configs missing or mislabeled in shared-mime-info -->
+  <mime-type type="text/x-asm">
+    <sub-class-of type="text/plain"/>
+    <comment>Assembly source code</comment>
+    <glob pattern="*.asm"/>
+    <glob pattern="*.nasm"/>
+    <glob pattern="*.s"/>
+  </mime-type>
+  <mime-type type="text/x-zig">
+    <sub-class-of type="text/plain"/>
+    <comment>Zig source code</comment>
+    <glob pattern="*.zig"/>
+    <glob pattern="*.zon"/>
+  </mime-type>
+  <mime-type type="text/x-r">
+    <sub-class-of type="text/plain"/>
+    <comment>R source code</comment>
+    <glob pattern="*.r"/>
+  </mime-type>
+  <mime-type type="text/x-prisma">
+    <sub-class-of type="text/plain"/>
+    <comment>Prisma schema</comment>
+    <glob pattern="*.prisma"/>
+  </mime-type>
+  <mime-type type="text/x-dotenv">
+    <sub-class-of type="text/plain"/>
+    <comment>Environment variable file</comment>
+    <glob pattern=".env"/>
+    <glob pattern=".env.*"/>
+    <glob pattern="*.env"/>
+  </mime-type>
+  <mime-type type="text/x-dockerfile">
+    <sub-class-of type="text/plain"/>
+    <comment>Dockerfile</comment>
+    <glob pattern="Dockerfile" case-sensitive="true"/>
+    <glob pattern="Dockerfile.*" case-sensitive="true"/>
+    <glob pattern="*.dockerfile"/>
+  </mime-type>
+  <mime-type type="text/x-hcl">
+    <sub-class-of type="text/plain"/>
+    <comment>HashiCorp Configuration Language</comment>
+    <glob pattern="*.hcl"/>
+    <glob pattern="*.tf"/>
+    <glob pattern="*.tfvars"/>
+  </mime-type>
+  <mime-type type="text/x-nix">
+    <sub-class-of type="text/plain"/>
+    <comment>Nix expression</comment>
+    <glob pattern="*.nix"/>
+  </mime-type>
+  <mime-type type="text/x-protobuf">
+    <sub-class-of type="text/plain"/>
+    <comment>Protocol Buffers definition</comment>
+    <glob pattern="*.proto"/>
+  </mime-type>
+  <mime-type type="text/x-graphql">
+    <sub-class-of type="text/plain"/>
+    <comment>GraphQL schema or query</comment>
+    <glob pattern="*.graphql"/>
+    <glob pattern="*.gql"/>
+  </mime-type>
+  <mime-type type="text/x-vue">
+    <sub-class-of type="text/plain"/>
+    <comment>Vue single-file component</comment>
+    <glob pattern="*.vue"/>
+  </mime-type>
+  <mime-type type="text/x-svelte">
+    <sub-class-of type="text/plain"/>
+    <comment>Svelte component</comment>
+    <glob pattern="*.svelte"/>
+  </mime-type>
+  <mime-type type="text/x-astro">
+    <sub-class-of type="text/plain"/>
+    <comment>Astro component</comment>
+    <glob pattern="*.astro"/>
+  </mime-type>
+  <mime-type type="text/x-solidity">
+    <sub-class-of type="text/plain"/>
+    <comment>Solidity smart contract</comment>
+    <glob pattern="*.sol"/>
+  </mime-type>
+  <mime-type type="text/x-shader">
+    <sub-class-of type="text/plain"/>
+    <comment>Shader source code</comment>
+    <glob pattern="*.wgsl"/>
+    <glob pattern="*.glsl"/>
+    <glob pattern="*.hlsl"/>
+    <glob pattern="*.vert"/>
+    <glob pattern="*.frag"/>
+    <glob pattern="*.comp"/>
+  </mime-type>
+  <mime-type type="text/x-cuda">
+    <sub-class-of type="text/x-c++src"/>
+    <comment>CUDA source code</comment>
+    <glob pattern="*.cu"/>
+    <glob pattern="*.cuh"/>
+  </mime-type>
+  <mime-type type="text/x-yara">
+    <sub-class-of type="text/plain"/>
+    <comment>YARA rule</comment>
+    <glob pattern="*.yar"/>
+    <glob pattern="*.yara"/>
+  </mime-type>
+  <mime-type type="text/x-rego">
+    <sub-class-of type="text/plain"/>
+    <comment>OPA Rego policy</comment>
+    <glob pattern="*.rego"/>
+  </mime-type>
+  <mime-type type="text/x-kdl">
+    <sub-class-of type="text/plain"/>
+    <comment>KDL document</comment>
+    <glob pattern="*.kdl"/>
+  </mime-type>
+  <mime-type type="text/x-ron">
+    <sub-class-of type="text/plain"/>
+    <comment>Rusty Object Notation</comment>
+    <glob pattern="*.ron"/>
+  </mime-type>
+  <mime-type type="text/x-starlark">
+    <sub-class-of type="text/x-python"/>
+    <comment>Starlark/Bazel build file</comment>
+    <glob pattern="*.bzl"/>
+    <glob pattern="*.star"/>
+    <glob pattern="BUILD" case-sensitive="true"/>
+    <glob pattern="BUILD.bazel" case-sensitive="true"/>
+    <glob pattern="WORKSPACE" case-sensitive="true"/>
+    <glob pattern="WORKSPACE.bazel" case-sensitive="true"/>
+  </mime-type>
+  <mime-type type="text/x-justfile">
+    <sub-class-of type="text/plain"/>
+    <comment>Justfile command runner</comment>
+    <glob pattern="justfile"/>
+    <glob pattern="*.just"/>
+  </mime-type>
+  <mime-type type="text/x-jsonc">
+    <sub-class-of type="application/json"/>
+    <comment>JSON with Comments</comment>
+    <glob pattern="*.jsonc"/>
+  </mime-type>
+  <mime-type type="text/x-config">
+    <sub-class-of type="text/plain"/>
+    <comment>Configuration file</comment>
+    <glob pattern="*.conf"/>
+    <glob pattern="*.cfg"/>
+    <glob pattern="*.properties"/>
+    <glob pattern=".gitignore"/>
+    <glob pattern=".gitattributes"/>
+    <glob pattern=".dockerignore"/>
+    <glob pattern=".editorconfig"/>
+  </mime-type>
+</mime-info>

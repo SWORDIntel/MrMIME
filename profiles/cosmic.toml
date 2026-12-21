@@ -1,0 +1,13 @@
+# COSMIC Desktop Profile
+
+[meta]
+name = "cosmic"
+extends = "base"
+description = "COSMIC desktop with Dolphin/CosmicFiles, CosmicViewer, CosmicStore, and Sublime Text for code/text"
+
+[roles]
+file_manager = ["org.kde.dolphin.desktop", "com.system76.CosmicFiles.desktop"]
+image        = ["com.system76.CosmicViewer.desktop", "org.kde.gwenview.desktop"]
+pkg_store    = ["com.system76.CosmicStore.desktop", "org.kde.discover.desktop", "peazip.desktop"]
+appstream    = ["com.system76.CosmicStore.desktop", "org.kde.discover.urlhandler.desktop"]
+torrent      = ["transmission-gtk.desktop", "transmission-qt.desktop"]

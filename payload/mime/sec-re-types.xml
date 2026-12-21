@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <!-- Reverse Engineering databases & project files -->
+  <mime-type type="application/x-ida-database">
+    <comment>IDA Pro database</comment>
+    <magic priority="70">
+      <match type="string" value="IDA1" offset="0"/>
+      <match type="string" value="IDA2" offset="0"/>
+    </magic>
+    <glob pattern="*.idb"/>
+    <glob pattern="*.i64"/>
+  </mime-type>
+  <mime-type type="application/x-binary-ninja-database">
+    <comment>Binary Ninja analysis database</comment>
+    <glob pattern="*.bndb"/>
+  </mime-type>
+  <mime-type type="application/x-ghidra-project">
+    <comment>Ghidra project or archive</comment>
+    <glob pattern="*.gpr"/>
+    <glob pattern="*.gzf"/>
+  </mime-type>
+  <mime-type type="application/x-radare2-project">
+    <comment>radare2 / rizin script or project</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.r2"/>
+    <glob pattern="*.rz"/>
+  </mime-type>
+
+  <!-- Memory dumps & forensic artifacts -->
+  <mime-type type="application/x-memory-dump">
+    <comment>Raw memory image / crash dump</comment>
+    <magic priority="70">
+      <match type="string" value="EMiL" offset="0"/>
+      <match type="string" value="PAGEDU64" offset="0"/>
+      <match type="string" value="PAGEDUMP" offset="0"/>
+    </magic>
+    <glob pattern="*.vmem"/>
+    <glob pattern="*.lime"/>
+    <glob pattern="*.mddramimage"/>
+  </mime-type>
+  <mime-type type="application/x-ms-evtx">
+    <comment>Windows XML Event Log (EVTX)</comment>
+    <magic priority="80">
+      <match type="string" value="ElfFile\x00" offset="0"/>
+    </magic>
+    <glob pattern="*.evtx"/>
+  </mime-type>
+
+  <!-- Firmware & embedded binary / hex images -->
+  <mime-type type="application/x-uf2-firmware">
+    <comment>UF2 bootloader firmware image</comment>
+    <magic priority="80">
+      <match type="little32" value="0x0A324655" offset="0"/>
+    </magic>
+    <glob pattern="*.uf2"/>
+  </mime-type>
+  <mime-type type="application/x-firmware-image">
+    <comment>Raw firmware / SPI flash image</comment>
+    <glob pattern="*.rom"/>
+    <glob pattern="*.fw"/>
+    <glob pattern="*.spi"/>
+  </mime-type>
+  <mime-type type="text/x-intel-hex">
+    <sub-class-of type="text/plain"/>
+    <comment>Intel HEX firmware file</comment>
+    <glob pattern="*.ihex"/>
+    <glob pattern="*.ihx"/>
+  </mime-type>
+  <mime-type type="text/x-motorola-srec">
+    <sub-class-of type="text/plain"/>
+    <comment>Motorola S-record firmware file</comment>
+    <glob pattern="*.srec"/>
+    <glob pattern="*.s19"/>
+    <glob pattern="*.s28"/>
+    <glob pattern="*.s37"/>
+  </mime-type>
+
+  <!-- Detection rules, CTI, HTTP captures & network logs -->
+  <mime-type type="application/x-har+json">
+    <sub-class-of type="application/json"/>
+    <comment>HTTP Archive (HAR)</comment>
+    <glob pattern="*.har"/>
+  </mime-type>
+  <mime-type type="application/stix+json">
+    <sub-class-of type="application/json"/>
+    <comment>STIX 2.x threat intelligence bundle</comment>
+    <glob pattern="*.stix"/>
+    <glob pattern="*.stix2"/>
+  </mime-type>
+  <mime-type type="text/x-suricata-rules">
+    <sub-class-of type="text/plain"/>
+    <comment>Suricata / Snort IDS rules</comment>
+    <glob pattern="*.rules"/>
+  </mime-type>
+  <mime-type type="text/x-sigma-rule">
+    <sub-class-of type="application/yaml"/>
+    <comment>Sigma detection rule</comment>
+    <glob pattern="*.sigma"/>
+    <glob pattern="*.sigma.yml"/>
+    <glob pattern="*.sigma.yaml"/>
+  </mime-type>
+  <mime-type type="text/x-zeek">
+    <sub-class-of type="text/plain"/>
+    <comment>Zeek network analysis script</comment>
+    <glob pattern="*.zeek"/>
+    <glob pattern="*.bro"/>
+  </mime-type>
+
+  <!-- Mobile & bytecode artifacts -->
+  <mime-type type="application/vnd.android.dex">
+    <comment>Android Dalvik Executable (DEX)</comment>
+    <magic priority="80">
+      <match type="string" value="dex\n0" offset="0"/>
+      <match type="string" value="dey\n0" offset="0"/>
+    </magic>
+    <glob pattern="*.dex"/>
+    <glob pattern="*.odex"/>
+    <glob pattern="*.vdex"/>
+  </mime-type>
+  <mime-type type="application/x-android-backup">
+    <comment>Android ADB backup archive</comment>
+    <magic priority="80">
+      <match type="string" value="ANDROID BACKUP\n" offset="0"/>
+    </magic>
+    <glob pattern="*.ab"/>
+  </mime-type>
+  <mime-type type="application/x-ios-ipa">
+    <sub-class-of type="application/zip"/>
+    <comment>iOS application package (IPA)</comment>
+    <glob pattern="*.ipa"/>
+  </mime-type>
+
+  <!-- Windows script/shortcut triage (prevent accidental execution) -->
+  <mime-type type="text/x-ms-hta">
+    <sub-class-of type="text/plain"/>
+    <comment>HTML Application (HTA)</comment>
+    <glob pattern="*.hta"/>
+  </mime-type>
+  <mime-type type="text/x-ms-wsf">
+    <sub-class-of type="application/xml"/>
+    <comment>Windows Script File (WSF)</comment>
+    <glob pattern="*.wsf"/>
+    <glob pattern="*.wsh"/>
+  </mime-type>
+</mime-info>

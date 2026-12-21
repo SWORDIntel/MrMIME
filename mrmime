@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# MrMIME Unified CLI Entrypoint (/usr/local/bin/mrmime -> MrMIME/mrmime)
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd -- "$(dirname -- "$SCRIPT_PATH")" && pwd -P)"
+
+usage() {
+  cat <<'EOF'
+MrMIME — Debian/KDE/COSMIC MIME, Desktop Handler & Sycoca Toolkit
+
+Usage: mrmime <command> [args...]
+
+Commands:
+  install [flags]           Full sudo installer (deps, profiles, MIME XMLs, hooks, caches, verifies -> console + log)
+  restore [flags]           Same as install, writes to logs/mrmime-restore-<ts>.log
+  audit [--json] [--log F]  Read-only drift, desktop, scheme, sycoca, stale-FD & session audit
+  inspect <target> [--json] Debug MIME detection, glob weights, KDE vs GIO handlers & desktop Exec
+  set <target> <app>        Rebind default handler (aliases: subl, okteta, vlc, gwenview, peazip, ...)
+  gen [flags]               Run declarative TOML profile generator (kde, cosmic, minimal, +sec-re)
+  status                    Show live KDE stale FDs, duplicate daemons, ~/.xsession & thumbnailer state
+  reload [--include-dolphin-daemon]
+                            Safely restart background kded6/portal daemons without closing Dolphin windows
+  thumbnails                Configure full KF6/Dolphin thumbnailer plugins in ~/.config/kdeglobals
+  fix-xsession              Repair split D-Bus 'dbus-run-session' in ~/.xsession (with backup)
+  snapshot                  Re-snapshot live configs back into MrMIME/payload/
+  logs [install|restore|audit|apt|list]
+                            View latest log file (default: latest.log) or list all MrMIME logs
+  help                      Show this help
+
+Examples:
+  sudo ./install.sh
+  sudo mrmime install --profile kde --overlay sec-re
+  mrmime logs install
+  mrmime inspect app.tsx
+  mrmime set .yaml subl
+  mrmime audit
+EOF
+}
+
+CMD="${1:-help}"
+shift || true
+
+case "$CMD" in
+  install)      exec "${SCRIPT_DIR}/install.sh" "$@" ;;
+  restore)      exec "${SCRIPT_DIR}/restore.sh" "$@" ;;
+  audit)        exec "${SCRIPT_DIR}/audit.sh" "$@" ;;
+  inspect)      exec python3 "${SCRIPT_DIR}/bin/mrmime_cli.py" inspect "$@" ;;
+  set)          exec python3 "${SCRIPT_DIR}/bin/mrmime_cli.py" set "$@" ;;
+  gen)          exec python3 "${SCRIPT_DIR}/bin/mrmime_gen.py" "$@" ;;
+  status)       exec "${SCRIPT_DIR}/bin/session_hygiene.sh" --status "$@" ;;
+  reload)       exec "${SCRIPT_DIR}/bin/session_hygiene.sh" --reload-daemons "$@" ;;
+  thumbnails)   exec "${SCRIPT_DIR}/bin/session_hygiene.sh" --configure-thumbnails "$@" ;;
+  fix-xsession) exec "${SCRIPT_DIR}/bin/session_hygiene.sh" --fix-xsession "$@" ;;
+  snapshot)     exec "${SCRIPT_DIR}/snapshot.sh" "$@" ;;
+  logs)
+    WHAT="${1:-latest}"
+    case "$WHAT" in
+      list)    ls -lt "${SCRIPT_DIR}/logs" /var/log/mrmime*.log 2>/dev/null || true ;;
+      install) cat "${SCRIPT_DIR}/logs/latest-install.log" ;;
+      restore) cat "${SCRIPT_DIR}/logs/latest.log" ;;
+      audit)   cat "${SCRIPT_DIR}/logs/latest-audit.log" ;;
+      apt)     cat /var/log/mrmime-apt-heal.log 2>/dev/null || echo "No apt-heal events logged yet." ;;
+      latest)  cat "${SCRIPT_DIR}/logs/latest.log" ;;
+      *)       echo "Usage: mrmime logs [latest|install|restore|audit|apt|list]" >&2; exit 2 ;;
+    esac
+    ;;
+  -h|--help|help) usage; exit 0 ;;
+  *)            echo "Unknown command: $CMD" >&2; usage; exit 2 ;;
+esac

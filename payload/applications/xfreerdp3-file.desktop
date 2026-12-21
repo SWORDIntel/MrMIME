@@ -1,0 +1,15 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=xfreerdp3
+Comment=Access remote desktops with FreeRDP
+Categories=GTK;GNOME;X-GNOME-NetworkSettings;Network;
+Keywords=remote desktop;rdp;
+TryExec=/usr/bin/xfreerdp3
+Exec=/usr/bin/xfreerdp3 %U
+Icon=FreeRDP
+MimeType=x-scheme-handler/rdp;
+Terminal=true
+StartupNotify=true
+NoDisplay=true
+X-Desktop-File-Install-Version=0.24

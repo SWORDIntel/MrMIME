@@ -1,0 +1,13 @@
+# Minimal / Fresh VM Profile
+
+[meta]
+name = "minimal"
+extends = "base"
+description = "Lightweight Linux VM/workstation profile using whatever stock tools are installed"
+
+[roles]
+editor       = ["sublime_text.desktop", "org.kde.kate.desktop", "org.kde.kwrite.desktop", "mousepad.desktop", "vim.desktop"]
+archive      = ["org.kde.ark.desktop", "peazip.desktop", "org.gnome.FileRoller.desktop"]
+browser      = ["firefox-esr.desktop", "firefox.desktop", "chromium.desktop", "google-chrome.desktop"]
+media        = ["vlc.desktop", "mpv.desktop"]
+audio        = ["vlc.desktop", "mpv.desktop"]

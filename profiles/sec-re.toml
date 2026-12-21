@@ -1,0 +1,59 @@
+# Security / Forensics / Reverse-Engineering Overlay Profile
+# Apply via: mrmime gen --profile kde --overlay sec-re
+#   or:      sudo ./restore.sh --profile kde --overlay sec-re
+#
+# Prevents accidental Wine/script detonation on double-click while keeping
+# Wine available in "Open With", and maps RE/forensics/firmware artifacts.
+
+[meta]
+name = "sec-re"
+description = "Safe-by-default security, forensics, and reverse-engineering MIME routing"
+
+[roles]
+re_safe_bin  = ["org.kde.okteta.desktop", "peazip.desktop", "sublime_text.desktop", "wine.desktop"]
+re_safe_text = ["sublime_text.desktop", "org.kde.okteta.desktop"]
+
+[mime_roles]
+# Safe-open Windows executables, DLLs, MSIs, and shortcuts (Wine stays in Added Associations)
+"application/x-msdownload" = "re_safe_bin"
+"application/x-ms-dos-executable" = "re_safe_bin"
+"application/vnd.microsoft.portable-executable" = "re_safe_bin"
+"application/x-dosexec" = "re_safe_bin"
+"application/x-msi" = "re_safe_bin"
+"application/x-ms-shortcut" = "re_safe_bin"
+
+# Safe-open Windows script artifacts in Sublime Text
+"text/x-ms-hta" = "re_safe_text"
+"text/x-ms-wsf" = "re_safe_text"
+"text/vbscript" = "re_safe_text"
+"text/vbscript.encode" = "re_safe_text"
+"text/jscript.encode" = "re_safe_text"
+"application/x-bat" = "re_safe_text"
+"application/x-powershell" = "re_safe_text"
+
+# Reverse-engineering databases, memory dumps, firmware, EVTX, mobile bytecode
+"application/x-ida-database" = "hex_viewer"
+"application/x-binary-ninja-database" = "hex_viewer"
+"application/x-ghidra-project" = "hex_viewer"
+"application/x-radare2-project" = "editor"
+"application/x-memory-dump" = "hex_viewer"
+"application/x-ms-minidump" = "hex_viewer"
+"application/x-ms-evtx" = "hex_viewer"
+"application/x-uf2-firmware" = "hex_viewer"
+"application/x-firmware-image" = "hex_viewer"
+"application/vnd.android.dex" = "hex_viewer"
+"application/x-android-backup" = "hex_viewer"
+"application/x-executable" = "hex_viewer"
+"application/x-sharedlib" = "hex_viewer"
+"application/x-object" = "hex_viewer"
+"application/x-python-bytecode" = "hex_viewer"
+"application/x-ios-ipa" = "archive"
+
+# Hex/SREC firmware & detection rules / CTI / HAR
+"text/x-intel-hex" = "editor"
+"text/x-motorola-srec" = "editor"
+"application/x-har+json" = "editor"
+"application/stix+json" = "editor"
+"text/x-suricata-rules" = "editor"
+"text/x-sigma-rule" = "editor"
+"text/x-zeek" = "editor"

@@ -1,0 +1,13 @@
+# KDE Plasma 6 Workstation Profile
+
+[meta]
+name = "kde"
+extends = "base"
+description = "KDE Plasma 6 native apps (Dolphin, Gwenview, Okular, Discover, Transmission-Qt, Okteta) + Sublime Text"
+
+[roles]
+file_manager = ["org.kde.dolphin.desktop", "com.system76.CosmicFiles.desktop"]
+image        = ["org.kde.gwenview.desktop", "com.system76.CosmicViewer.desktop"]
+pkg_store    = ["org.kde.discover.desktop", "com.system76.CosmicStore.desktop", "peazip.desktop"]
+appstream    = ["org.kde.discover.urlhandler.desktop", "com.system76.CosmicStore.desktop"]
+torrent      = ["transmission-qt.desktop", "transmission-gtk.desktop"]

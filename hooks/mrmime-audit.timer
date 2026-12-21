@@ -1,0 +1,10 @@
+[Unit]
+Description=Run MrMIME Drift Audit Daily
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
