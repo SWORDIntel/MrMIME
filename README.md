@@ -5,7 +5,7 @@
 [![Platform](https://img.shields.io/badge/platform-Debian%20%7C%20Ubuntu%20%7C%20Linux-blue)](#requirements)
 [![Desktop](https://img.shields.io/badge/desktop-KDE%20Plasma%206%20%7C%20COSMIC%20%7C%20XDG-informational)](#profiles--overlays)
 [![Shell + Python](https://img.shields.io/badge/stack-Bash%20%2B%20Python%203.11%2B%20(stdlib)-brightgreen)](#architecture)
-[![License: SRSL-1.1](https://img.shields.io/badge/license-SRSL--1.1-orange.svg)](LICENSE)
+[![License: SRSL-1.2](https://img.shields.io/badge/license-SRSL--1.2-orange.svg)](LICENSE)
 
 ---
 
@@ -168,4 +168,4 @@ Profiles in `profiles/*.toml` declare ordered fallback lists per role (`editor`,
 
 ## License
 
-Licensed under the [SWORD Restricted Source Licence (SRSL-1.1)](LICENSE) (`LicenseRef-SRSL-1.1`). Free for eligible non-commercial use; commercial exploitation requires a separate written agreement with the Licensor.
+Licensed under the [SWORD Restricted Source Licence (SRSL-1.2)](LICENSE) (`LicenseRef-SRSL-1.2`). Free for eligible non-commercial personal, educational, and independent research use; commercial or institutional exploitation requires a separate written agreement with SWORD Intelligence.
